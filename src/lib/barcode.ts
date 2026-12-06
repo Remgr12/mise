@@ -1,10 +1,4 @@
 import { Capacitor } from '@capacitor/core';
-import {
-  CapacitorBarcodeScanner,
-  CapacitorBarcodeScannerCameraDirection,
-  CapacitorBarcodeScannerScanOrientation,
-  CapacitorBarcodeScannerTypeHint,
-} from '@capacitor/barcode-scanner';
 
 export type BarcodeScanOutcome =
   | { status: 'scanned'; code: string }
@@ -13,8 +7,8 @@ export type BarcodeScanOutcome =
 
 /**
  * Uses the native camera scanner on iOS/Android via Capacitor.
- * On web browsers (or if native scanning is unavailable), returns 'fallback'
- * so the UI can open the manual/simulated barcode entry modal.
+ * Lazily imports @capacitor/barcode-scanner so web builds stay lightweight
+ * and fall back directly to the manual/simulated barcode entry modal.
  */
 export async function scanBarcodeNativeOrFallback(): Promise<BarcodeScanOutcome> {
   if (!Capacitor.isNativePlatform()) {
@@ -22,6 +16,13 @@ export async function scanBarcodeNativeOrFallback(): Promise<BarcodeScanOutcome>
   }
 
   try {
+    const {
+      CapacitorBarcodeScanner,
+      CapacitorBarcodeScannerCameraDirection,
+      CapacitorBarcodeScannerScanOrientation,
+      CapacitorBarcodeScannerTypeHint,
+    } = await import('@capacitor/barcode-scanner');
+
     const result = await CapacitorBarcodeScanner.scanBarcode({
       hint: CapacitorBarcodeScannerTypeHint.ALL,
       scanInstructions: 'Align item barcode inside the frame',
