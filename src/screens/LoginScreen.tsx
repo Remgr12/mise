@@ -107,7 +107,6 @@ export function LoginScreen() {
     }
   };
 
-  // Step 2: Logged in, pick default warehouse
   if (auth && pendingWarehouses) {
     return (
       <div className="min-h-full bg-slate-50 flex flex-col justify-between pt-safe pb-safe px-5 py-8">
@@ -185,7 +184,6 @@ export function LoginScreen() {
     );
   }
 
-  // Step 1: Staff Login Screen
   return (
     <div className="min-h-full bg-slate-50 flex flex-col justify-between pt-safe pb-safe px-5 py-8">
       <div className="max-w-md w-full mx-auto space-y-6 my-auto">

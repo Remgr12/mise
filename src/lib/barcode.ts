@@ -5,11 +5,7 @@ export type BarcodeScanOutcome =
   | { status: 'cancelled' }
   | { status: 'fallback'; reason: string };
 
-/**
- * Uses the native camera scanner on iOS/Android via Capacitor.
- * Lazily imports @capacitor/barcode-scanner so web builds stay lightweight
- * and fall back directly to the manual/simulated barcode entry modal.
- */
+// Lazily load @capacitor/barcode-scanner on native only so web builds don't bundle html5-qrcode.
 export async function scanBarcodeNativeOrFallback(): Promise<BarcodeScanOutcome> {
   if (!Capacitor.isNativePlatform()) {
     return { status: 'fallback', reason: 'web' };

@@ -32,7 +32,6 @@ export function ShiftScreen() {
         <span className="text-xs font-medium text-slate-500">{todayIsoDate()}</span>
       </div>
 
-      {/* Compact KPI Row */}
       <div className="grid grid-cols-3 gap-2.5">
         <button
           type="button"
@@ -73,7 +72,6 @@ export function ShiftScreen() {
         </div>
       </div>
 
-      {/* Interactive Closing Checklist */}
       <section className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
         <div className="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
           <div>
@@ -136,7 +134,6 @@ export function ShiftScreen() {
         </div>
       </section>
 
-      {/* Today's Submitted Entries */}
       <section className="space-y-2.5">
         <h2 className="font-bold text-sm text-slate-900">Today&apos;s Stock Entries</h2>
 

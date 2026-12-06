@@ -430,6 +430,7 @@ export async function fetchStockItems(
 
 export interface SubmitWastePayload {
   warehouse: string;
+  company?: string;
   item_code: string;
   item_name: string;
   qty: number;
@@ -446,25 +447,28 @@ export async function submitWasteEntry(
     ? `[Waste: ${payload.reason}] ${payload.note.trim()}`
     : `[Waste: ${payload.reason}]`;
 
+  const body: Record<string, unknown> = {
+    stock_entry_type: 'Material Issue',
+    docstatus: 1,
+    from_warehouse: payload.warehouse,
+    remarks,
+    items: [
+      {
+        item_code: payload.item_code,
+        qty: payload.qty,
+        uom: payload.uom,
+        s_warehouse: payload.warehouse,
+      },
+    ],
+  };
+  if (payload.company) body.company = payload.company;
+
   const res = await request<{ data: { name: string; posting_date: string; posting_time: string } }>({
     method: 'POST',
     serverUrl: auth.serverUrl,
     auth,
     path: '/api/resource/Stock Entry',
-    body: {
-      stock_entry_type: 'Material Issue',
-      docstatus: 1,
-      from_warehouse: payload.warehouse,
-      remarks,
-      items: [
-        {
-          item_code: payload.item_code,
-          qty: payload.qty,
-          uom: payload.uom,
-          s_warehouse: payload.warehouse,
-        },
-      ],
-    },
+    body,
   });
 
   return {
@@ -484,6 +488,7 @@ export async function submitWasteEntry(
 
 export interface SubmitRestockPayload {
   warehouse: string;
+  company?: string;
   item_code: string;
   item_name: string;
   qty: number;
@@ -499,25 +504,31 @@ export async function submitRestockEntry(
     ? `[Restock] ${payload.note.trim()}`
     : '[Restock]';
 
+  // allow_zero_valuation_rate prevents ERPNext from rejecting quick receiving
+  // when an item does not have a pre-configured valuation rate.
+  const body: Record<string, unknown> = {
+    stock_entry_type: 'Material Receipt',
+    docstatus: 1,
+    to_warehouse: payload.warehouse,
+    remarks,
+    items: [
+      {
+        item_code: payload.item_code,
+        qty: payload.qty,
+        uom: payload.uom,
+        t_warehouse: payload.warehouse,
+        allow_zero_valuation_rate: 1,
+      },
+    ],
+  };
+  if (payload.company) body.company = payload.company;
+
   const res = await request<{ data: { name: string; posting_date: string; posting_time: string } }>({
     method: 'POST',
     serverUrl: auth.serverUrl,
     auth,
     path: '/api/resource/Stock Entry',
-    body: {
-      stock_entry_type: 'Material Receipt',
-      docstatus: 1,
-      to_warehouse: payload.warehouse,
-      remarks,
-      items: [
-        {
-          item_code: payload.item_code,
-          qty: payload.qty,
-          uom: payload.uom,
-          t_warehouse: payload.warehouse,
-        },
-      ],
-    },
+    body,
   });
 
   return {

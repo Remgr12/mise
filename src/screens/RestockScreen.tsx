@@ -49,7 +49,7 @@ export function RestockScreen() {
 
   const adjustQty = (delta: number) => {
     const current = Number.isFinite(parsedQty) ? parsedQty : 0;
-    const next = Math.max(0.5, Number((current + delta).toFixed(2)));
+    const next = Math.max(0.1, Number((current + delta).toFixed(2)));
     setQtyText(String(next));
   };
 

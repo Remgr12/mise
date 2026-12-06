@@ -34,7 +34,7 @@ export function StockScreen() {
     setScanNotice(
       match
         ? `Matched "${match.item_name}" (${code})`
-        : `No exact barcode match for "${code}" — showing search results`
+        : `No exact barcode match for "${code}", showing search results`
     );
   };
 
@@ -50,7 +50,6 @@ export function StockScreen() {
 
   return (
     <div className="space-y-4">
-      {/* Search + Barcode Bar */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -90,7 +89,6 @@ export function StockScreen() {
         </button>
       </div>
 
-      {/* Filter Pills */}
       <div className="flex items-center gap-2">
         <button
           type="button"

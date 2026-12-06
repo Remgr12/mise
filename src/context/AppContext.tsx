@@ -276,8 +276,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       note?: string;
     }) => {
       if (!activeWarehouse) throw new Error('No active warehouse selected.');
+      const company = warehouses.find((w) => w.name === activeWarehouse)?.company;
       const payload = {
         warehouse: activeWarehouse,
+        company,
         item_code: params.item.item_code,
         item_name: params.item.item_name,
         qty: params.qty,
@@ -293,7 +295,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await loadWarehouseData(activeWarehouse, auth, demoMode);
       return entry;
     },
-    [activeWarehouse, auth, demoMode, loadWarehouseData]
+    [activeWarehouse, auth, demoMode, loadWarehouseData, warehouses]
   );
 
   const logRestock = useCallback(
@@ -304,8 +306,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       note?: string;
     }) => {
       if (!activeWarehouse) throw new Error('No active warehouse selected.');
+      const company = warehouses.find((w) => w.name === activeWarehouse)?.company;
       const payload = {
         warehouse: activeWarehouse,
+        company,
         item_code: params.item.item_code,
         item_name: params.item.item_name,
         qty: params.qty,
@@ -320,7 +324,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await loadWarehouseData(activeWarehouse, auth, demoMode);
       return entry;
     },
-    [activeWarehouse, auth, demoMode, loadWarehouseData]
+    [activeWarehouse, auth, demoMode, loadWarehouseData, warehouses]
   );
 
   const toggleChecklistItem = useCallback(async (id: string) => {

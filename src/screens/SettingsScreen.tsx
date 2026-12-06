@@ -62,7 +62,6 @@ export function SettingsScreen() {
     <div className="space-y-5">
       <h1 className="text-lg font-bold text-slate-900">Settings</h1>
 
-      {/* Active Warehouse Switcher */}
       <section className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center gap-2">
           <WarehouseIcon className="w-4 h-4 text-slate-500" />
@@ -97,7 +96,6 @@ export function SettingsScreen() {
         </div>
       </section>
 
-      {/* Account & Connection */}
       <section className="rounded-2xl bg-white border border-slate-200 p-4 space-y-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -128,7 +126,6 @@ export function SettingsScreen() {
         </button>
       </section>
 
-      {/* Advanced Section (Developer Mode switch) */}
       <section className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
         <button
           type="button"
@@ -170,7 +167,6 @@ export function SettingsScreen() {
         )}
       </section>
 
-      {/* Developer Options (Hidden until unlocked) */}
       {devMode && (
         <section className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
@@ -215,7 +211,6 @@ export function SettingsScreen() {
             </button>
           )}
 
-          {/* Recent API Request Logs */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
@@ -262,7 +257,6 @@ export function SettingsScreen() {
         </section>
       )}
 
-      {/* Version Badge (tap 5x to unlock Developer Mode) */}
       <div className="pt-2 text-center">
         <button
           type="button"

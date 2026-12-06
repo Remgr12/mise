@@ -64,7 +64,7 @@ export function WasteScreen() {
 
   const adjustQty = (delta: number) => {
     const current = Number.isFinite(parsedQty) ? parsedQty : 0;
-    const next = Math.max(0.5, Number((current + delta).toFixed(2)));
+    const next = Math.max(0.1, Number((current + delta).toFixed(2)));
     setQtyText(String(next));
   };
 
@@ -158,7 +158,6 @@ export function WasteScreen() {
 
   return (
     <div className="space-y-4">
-      {/* Step Header */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h1 className="text-lg font-bold text-slate-900">Log Waste & Spoilage</h1>
@@ -176,7 +175,6 @@ export function WasteScreen() {
         </div>
       </div>
 
-      {/* Step 1: Pick Item */}
       {step === 1 && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
@@ -221,7 +219,6 @@ export function WasteScreen() {
         </div>
       )}
 
-      {/* Step 2: Quantity */}
       {step === 2 && selectedItem && (
         <div className="space-y-4">
           <button
@@ -301,7 +298,6 @@ export function WasteScreen() {
         </div>
       )}
 
-      {/* Step 3: Reason & Note */}
       {step === 3 && selectedItem && (
         <div className="space-y-4">
           <button

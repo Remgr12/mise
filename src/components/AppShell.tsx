@@ -36,7 +36,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="h-full flex flex-col bg-slate-50">
-      {/* Top Safe-Area Header */}
       <header className="bg-slate-900 text-white pt-safe shrink-0 shadow-xs">
         <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -73,12 +72,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      {/* Scrollable Screen Area */}
       <main className="flex-1 overflow-y-auto">
         <div className="max-w-lg mx-auto px-4 py-4 pb-6">{children}</div>
       </main>
 
-      {/* Bottom Safe-Area Tab Navigation */}
       <nav
         aria-label="Primary navigation"
         className="bg-white border-t border-slate-200 pb-safe shrink-0"
