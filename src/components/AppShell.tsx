@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={refreshData}
               disabled={loadingData}
               aria-label="Refresh inventory"
-              className="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-slate-200 active:scale-95 disabled:opacity-50 transition"
+              className="w-11 h-11 rounded-xl bg-slate-800 flex items-center justify-center text-slate-200 active:scale-95 disabled:opacity-50 transition"
             >
               <RefreshCw className={`w-4 h-4 ${loadingData ? 'animate-spin' : ''}`} />
             </button>
@@ -88,9 +88,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <button
                 key={tab.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative flex flex-col items-center justify-center gap-1 py-2.5 min-h-[58px] transition ${
-                  active ? 'text-slate-900' : 'text-slate-400'
+                  active ? 'text-slate-900' : 'text-slate-500'
                 }`}
               >
                 <div className="relative">

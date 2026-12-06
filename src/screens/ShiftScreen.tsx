@@ -174,7 +174,7 @@ export function ShiftScreen() {
                             {entry.reason}
                           </span>
                         )}
-                        <span className="text-[11px] font-mono text-slate-400">
+                        <span className="text-[11px] font-mono text-slate-500">
                           {entry.posting_time.slice(0, 5)} · {entry.name}
                         </span>
                       </div>

@@ -123,7 +123,7 @@ export function LoginScreen() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700">
+            <div role="alert" className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -295,7 +295,7 @@ export function LoginScreen() {
           )}
 
           {error && (
-            <div className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700">
+            <div role="alert" className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -358,7 +358,7 @@ export function LoginScreen() {
         <button
           type="button"
           onClick={handleVersionTap}
-          className="text-xs text-slate-400 py-1.5 px-3 rounded-full select-none"
+          className="text-xs text-slate-500 py-2.5 px-4 rounded-full select-none"
         >
           mise v{APP_VERSION}
           {!devMode && versionTaps >= 2 && versionTaps < 5

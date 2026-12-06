@@ -117,7 +117,11 @@ export function StockScreen() {
       </div>
 
       {scanNotice && (
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900">
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900"
+        >
           <span>{scanNotice}</span>
           <button
             type="button"
@@ -130,7 +134,7 @@ export function StockScreen() {
       )}
 
       {dataError && (
-        <div className="rounded-2xl bg-red-50 border border-red-200 p-4 space-y-2.5">
+        <div role="alert" className="rounded-2xl bg-red-50 border border-red-200 p-4 space-y-2.5">
           <div className="flex items-start gap-2.5 text-sm text-red-700">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <span>{dataError}</span>
@@ -206,7 +210,7 @@ export function StockScreen() {
                       </span>
                     </p>
                     {item.reorder_level > 0 && (
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-slate-500">
                         Reorder ≤ {item.reorder_level}
                       </p>
                     )}
@@ -217,7 +221,7 @@ export function StockScreen() {
                   <button
                     type="button"
                     onClick={() => openItemAction('waste', item)}
-                    className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-slate-800 py-2.5 text-xs font-semibold active:bg-slate-200 transition"
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-slate-800 min-h-[44px] py-2.5 text-xs font-semibold active:bg-slate-200 transition"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-600" />
                     Log Waste
@@ -225,7 +229,7 @@ export function StockScreen() {
                   <button
                     type="button"
                     onClick={() => openItemAction('restock', item)}
-                    className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-slate-800 py-2.5 text-xs font-semibold active:bg-slate-200 transition"
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 text-slate-800 min-h-[44px] py-2.5 text-xs font-semibold active:bg-slate-200 transition"
                   >
                     <PackagePlus className="w-3.5 h-3.5 text-emerald-600" />
                     Restock

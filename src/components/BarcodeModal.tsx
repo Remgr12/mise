@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ScanBarcode, X } from 'lucide-react';
 import type { StockItem } from '../types';
 
@@ -16,6 +16,15 @@ export function BarcodeModal({
   sampleItems = [],
 }: BarcodeModalProps) {
   const [code, setCode] = useState('');
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -36,6 +45,9 @@ export function BarcodeModal({
       role="dialog"
       aria-modal="true"
       aria-label="Manual barcode entry"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 pb-safe space-y-4 shadow-xl">
         <div className="flex items-center justify-between">
@@ -47,7 +59,7 @@ export function BarcodeModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
+            className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"
           >
             <X className="w-4 h-4" />
           </button>
@@ -77,7 +89,7 @@ export function BarcodeModal({
 
         {quickBarcodes.length > 0 && (
           <div className="pt-2 border-t border-slate-100 space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               Quick simulate scan
             </p>
             <div className="grid grid-cols-2 gap-2">
